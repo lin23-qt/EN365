@@ -1,19 +1,11 @@
-EN365 V0.2.5 — Cloud Sync / 云同步
+EN365 V0.2.6 · AI Tutor
 
-1. 旧版手机和电脑各自在 Plan 中导出 JSON 备份，保留在私人设备上，不要上传 GitHub。
-2. 解压本包，把六个文件上传到现有 EN365 GitHub 仓库根目录，覆盖旧文件；Commit changes，等待 Pages 部署。
-3. 打开原网址 https://lin23-qt.github.io/EN365/，确认 V0.2.5。先在主要学习设备打开“云同步 · 登录”，用 Supabase Authentication > Users 中建立的个人账号登录（不是数据库密码）。等待“已同步”。
-4. 另一台设备联网打开同一网址或已安装的主屏幕 App，使用同一账号登录。若它已有学习记录，程序将尝试合并；冲突会暂停同步。先下载双方备份，再选择冲突部分保留本机或云端。不同日期可独立合并，同一个日期的课程记录作为整体处理；学习起始日期不同且两边都有进度时需要选择整份记录。
-5. 自动同步：前台打开、重新联网、离开输入框后以及前台约每15秒尝试同步。不保证 App 关闭后的后台同步。离线继续学习，联网后同步；请在切换设备前确认“已同步”。每台设备建议仅打开一个标签页。
-6. 退出登录保留本地学习数据。不要在公共设备登录。账户密码、认证令牌不写进代码和备份。发布的程序仅含 Supabase 项目地址与 Publishable key。
-7. 安全：在 Supabase SQL Editor 执行下列只读检查，应返回 true / false / false / false / true / true / true。
-SELECT relrowsecurity AS rls_enabled,
- has_table_privilege('anon','public.en365_progress','SELECT') AS anon_read,
- has_table_privilege('anon','public.en365_progress','INSERT') AS anon_insert,
- has_table_privilege('anon','public.en365_progress','UPDATE') AS anon_update,
- has_table_privilege('authenticated','public.en365_progress','SELECT') AS auth_read,
- has_table_privilege('authenticated','public.en365_progress','INSERT') AS auth_insert,
- has_table_privilege('authenticated','public.en365_progress','UPDATE') AS auth_update
-FROM pg_class WHERE oid='public.en365_progress'::regclass;
-确保三条个人访问策略仍存在；关闭 Allow new users to sign up。
-8. 本版集中开发云同步，原 V0.2.4 的教材内容未扩展。模拟 API 测试通过；未实际登录你的 Supabase，也未在真实 iPhone 或真实浏览器完成联调。
+升级前在电脑和手机各自的 Plan 中导出 JSON 备份。不要把备份上传到公开 GitHub。
+1. 解压本 ZIP，把六个文件上传到原 GitHub 仓库根目录，覆盖旧文件，Commit changes，等待 Pages。
+2. 打开 https://lin23-qt.github.io/EN365/ 确认 V0.2.6。原本的云同步账号、学习记录、网址不变；若仍显示旧版，关闭 App 再联网打开并刷新。
+3. AI 功能需要另外部署 en365-ai Edge Function；参照单独的后端代码及部署说明。先配置 AI 专用密钥和唯一授权 UID，再在 EN365 云同步界面测试 AI 连接。绝不将第三方密钥上传到 GitHub 或写入前端。
+4. Vocabulary：不看释义，输入中文/英文解释或英文例句；AI 判定通过后进入下一词。先看释义的学习不算独立掌握，安排约次日复习。失败时可继续学习或重试。暂未连接 AI 时仍能学习。
+5. Listening：支持实际设备提供的英/美音、语速及音色选择，优先 enhanced/natural/premium 等语音。音色设置仅存在本机。若 iPhone 仍机械，可在系统辅助功能的朗读/阅读与朗读设置中下载增强英语声音（浏览器能否访问取决于系统）。目前不是云 TTS 录音。
+6. Writing：作文可自动批改，展示原文纠错、修改参考和下次练习。改动作文后须重新提交。未联网或失败时可先保存并选择稍后批改；不会伪造评估。下次课程的 My English Errors 会优先选取 AI 生成的到期题，采用填空精确匹配，AI 生成题可能存在歧义；训练反馈不等于官方考试成绩。
+7. 隐私：只有点击 AI 验证、批改、连接测试时才发出相应请求，经 Supabase 转交第三方 API；提交会产生可能的费用，请勿提交私人敏感信息。AI 结果和学习记录继续使用已有的云同步；切换设备前确认已同步。独立额度 10 元由第三方服务控制；实际可用性和成本须测试。
+8. 模拟测试通过：原云同步、词汇判定、写作反馈和过期、后端验证及数据格式。尚未使用真实密钥联调，未在真实 iPhone 验证音色。旧版 7 个课程主题循环、25 分钟计划及其他模块未扩充。
